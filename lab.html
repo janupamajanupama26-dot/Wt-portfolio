@@ -9,7 +9,7 @@
 </style>
 </head>
 <body>
-<header><a class="brand" href="index.html">ANUPAMA<span style="color:#397fbd">.</span></a><a class="back" href="index.html#assignments">← Portfolio</a></header>
+<header><a class="brand" href="index.html">ANUPAMA<span style="color:#397fbd">.</span></a><a class="back" href="index.html#lab">← Portfolio</a></header>
 <main>
 <div class="eyebrow">WEB TECHNOLOGY / PRACTICAL WORKSPACE</div><h1>Web Technologies Lab<span style="color:#397fbd">.</span></h1>
 <p class="intro">Explore the practicals below. Edit the starter code and press Run to see the result. HTML, CSS and browser JavaScript run in a secure preview frame. React and TypeScript use browser-loaded development tools.</p>
@@ -56,7 +56,7 @@ function calculate(){
  result.textContent="Total: "+total+" / 300 | Percentage: "+(total/3).toFixed(2)+"%";
 }
 <\/script>`,note:"Change the input values and press Calculate. The JavaScript runs inside the preview frame."},
-react:{label:"PRACTICAL 03",title:"React – Interactive Counter",problem:"Create a React component with increment, decrement and reset buttons using state.",code:`function App(){
+react:{label:"PRACTICAL 04",title:"React – Interactive Counter",problem:"Create a React component with increment, decrement and reset buttons using state.",code:`function App(){
  const [count,setCount]=React.useState(0);
  return <main style={{fontFamily:"Arial",textAlign:"center",padding:30}}>
   <h2>React Counter</h2>
@@ -67,7 +67,7 @@ react:{label:"PRACTICAL 03",title:"React – Interactive Counter",problem:"Creat
  </main>;
 }
 ReactDOM.createRoot(document.getElementById("root")).render(<App/>);`,note:"React and Babel are loaded from public CDNs; an internet connection is needed for this practical."},
-ts:{label:"PRACTICAL 04",title:"TypeScript – Typed Student Result",problem:"Use TypeScript types and a function to calculate a student's total and percentage.",code:`type Student = {
+ts:{label:"PRACTICAL 03",title:"TypeScript – Typed Student Result",problem:"Use TypeScript types and a function to calculate a student's total and percentage.",code:`type Student = {
  name: string;
  marks: number[];
 };
@@ -102,6 +102,6 @@ if(current==="node"){preview.classList.add("hidden");consoleBox.classList.remove
 if(current==="html"||current==="js"){preview.srcdoc=value;return;}
 if(current==="react"){preview.srcdoc='<!doctype html><html><head><script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"><\/script><script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"><\/script><script src="https://unpkg.com/@babel/standalone/babel.min.js"><\/script></head><body><div id="root"></div><script type="text/babel">'+value+'<\/script></body></html>';return;}
 if(current==="ts"){preview.srcdoc='<!doctype html><html><body><script src="https://cdn.jsdelivr.net/npm/typescript@5.6.3/lib/typescript.js"><\/script><script>const source='+JSON.stringify(value)+';const js=ts.transpile(source);document.write("<scr"+"ipt>"+js.replace(/<\\/script/gi,"<\\\\/script")+"<\\/scr"+"ipt>");<\/script></body></html>';}}
-document.getElementById("tabs").addEventListener("click",e=>{if(e.target.dataset.kind)select(e.target.dataset.kind)});document.getElementById("run").addEventListener("click",run);document.getElementById("reset").addEventListener("click",()=>{code.value=examples[current].code;run()});select("html");
+document.getElementById("tabs").addEventListener("click",e=>{if(e.target.dataset.kind)select(e.target.dataset.kind)});document.getElementById("run").addEventListener("click",run);document.getElementById("reset").addEventListener("click",()=>{code.value=examples[current].code;run()});const requestedKind=new URLSearchParams(window.location.search).get("kind");select(examples[requestedKind]?requestedKind:"html");
 </script>
 </body></html>
